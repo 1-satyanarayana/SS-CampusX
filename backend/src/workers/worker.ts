@@ -49,7 +49,7 @@ export async function startWorkers(): Promise<void> {
         const { attemptId } = job.data as { attemptId: string };
         await finalizeExamAttempt(attemptId, 'auto_timer');
       },
-      { connection: redis.options, concurrency: 20 }
+      { connection: redis, concurrency: 20 }
     );
 
     new Worker(
@@ -75,7 +75,7 @@ export async function startWorkers(): Promise<void> {
           );
         }
       },
-      { connection: redis.options, concurrency: 10 }
+      { connection: redis, concurrency: 10 }
     );
 
     console.log('[Worker] BullMQ workers listening on Redis queues.');

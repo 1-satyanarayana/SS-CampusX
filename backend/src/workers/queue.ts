@@ -18,7 +18,7 @@ export function getQueue(name: string): Queue | null {
     queues.set(
       name,
       new Queue(name, {
-        connection: redis.options,
+        connection: redis,
         defaultJobOptions: {
           attempts: 3,
           backoff: { type: 'exponential', delay: 1000 },
