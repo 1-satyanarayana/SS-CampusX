@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #f5f3ff 0%, #f8fafc 45%, #f1f5f9 100%);
+    color: #0f172a;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
+  }
+
+  pre,
+  code {
+    max-width: 100%;
+  }
+
+  /* Smooth custom scrollbars for PC & Tablet */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(109, 40, 217, 0.55);
+  }
+}
+
+@keyframes marqueeTicker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeTicker 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes float3dSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 18px) rotate(4deg);
+  }
+}
+
+@keyframes float3dReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, -12px) rotate(-5deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3dSlow 7s ease-in-out infinite;
+}
+
+.animate-float-3d-reverse {
+  animation: float3dReverse 9s ease-in-out infinite;
+}
+
+/* Concave bottom-right cutout notch for floating circular corner action button */
+.notched-card-mask {
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath fill='%23000' d='M0 0 H72 V7 A14 14 0 0 1 58 21 H50 A29 29 0 0 0 21 50 V58 A14 14 0 0 1 7 72 H0 Z'/%3E%3C/svg%3E");
+  -webkit-mask-position: 0 0, 0 0, 100% 100%;
+  -webkit-mask-size: 100% calc(100% - 70px), calc(100% - 70px) 100%, 72px 72px;
+  -webkit-mask-repeat: no-repeat, no-repeat, no-repeat;
+  mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath fill='%23000' d='M0 0 H72 V7 A14 14 0 0 1 58 21 H50 A29 29 0 0 0 21 50 V58 A14 14 0 0 1 7 72 H0 Z'/%3E%3C/svg%3E");
+  mask-position: 0 0, 0 0, 100% 100%;
+  mask-size: 100% calc(100% - 70px), calc(100% - 70px) 100%, 72px 72px;
+  mask-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+/* Compact concave bottom-right cutout notch for small 3x3 dashboard KPI cards */
+.notched-card-mask-sm {
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='58' viewBox='0 0 58 58'%3E%3Cpath fill='%23000' d='M0 0 H58 V6 A12 12 0 0 1 46 18 H40 A22 22 0 0 0 18 40 V46 A12 12 0 0 1 6 58 H0 Z'/%3E%3C/svg%3E");
+  -webkit-mask-position: 0 0, 0 0, 100% 100%;
+  -webkit-mask-size: 100% calc(100% - 56px), calc(100% - 56px) 100%, 58px 58px;
+  -webkit-mask-repeat: no-repeat, no-repeat, no-repeat;
+  mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='58' viewBox='0 0 58 58'%3E%3Cpath fill='%23000' d='M0 0 H58 V6 A12 12 0 0 1 46 18 H40 A22 22 0 0 0 18 40 V46 A12 12 0 0 1 6 58 H0 Z'/%3E%3C/svg%3E");
+  mask-position: 0 0, 0 0, 100% 100%;
+  mask-size: 100% calc(100% - 56px), calc(100% - 56px) 100%, 58px 58px;
+  mask-repeat: no-repeat, no-repeat, no-repeat;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ss-campus-lms",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:worker": "npm --prefix backend run worker:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "bootstrap:superhost": "npm --prefix backend run bootstrap:superhost",
+    "migrate": "node database/scripts/run-migrations.mjs",
+    "test:backend": "npm --prefix backend test"
+  }
+}
