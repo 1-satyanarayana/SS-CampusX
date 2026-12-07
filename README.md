@@ -69,9 +69,9 @@ Set these in the backend service's Environment:
 - `SUPER_HOST_EMAIL` and `SUPER_HOST_BOOTSTRAP_TOKEN` — set the intended administrator and a strong, unique bootstrap token.
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, and `RAZORPAY_MODE` if payments are enabled.
 - `SENTRY_DSN` if error monitoring is enabled.
-- `DATABASE_URL` when running migrations.
+- `DATABASE_URL` only in the environment where you run migrations; the API service connects through Supabase and does not need this variable at runtime.
 
-Do not set the Supabase service-role key, Razorpay secrets, or bootstrap token on the frontend. Run database migrations separately with `npm run migrate` from the repository root after setting `DATABASE_URL`.
+Do not set the Supabase service-role key, Razorpay secrets, or bootstrap token on the frontend. Run database migrations separately with `npm run migrate` from the repository root after setting `DATABASE_URL` to your Supabase PostgreSQL connection string.
 
 ### Frontend — Static Site
 
