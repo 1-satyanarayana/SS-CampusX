@@ -11,3 +11,4 @@ coverage/
 .DS_Store
 Thumbs.db
 deploy-*.zip
+<path/to/large-file-or-folder>/
