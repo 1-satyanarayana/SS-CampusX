@@ -23,8 +23,6 @@ services:
         sync: false
       - key: SUPER_HOST_BOOTSTRAP_TOKEN
         sync: false
-      - key: DATABASE_URL
-        sync: false
       - key: RAZORPAY_MODE
         value: test
       - key: RAZORPAY_KEY_ID
