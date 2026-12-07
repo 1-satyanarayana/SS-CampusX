@@ -50,7 +50,7 @@ examEngineRouter.post(
 // Autosave Answer (High-frequency endpoint with deduplication & offline sequence handling)
 const autosaveSchema = z.object({
   assessmentQuestionId: z.string().uuid(),
-  answerPayload: z.record(z.unknown()).default({}),
+  answerPayload: z.record(z.string(), z.unknown()).default({}),
   codeSubmission: z.string().optional(),
   codeLanguage: z.string().optional(),
   isCleared: z.boolean().optional(),
@@ -186,7 +186,7 @@ examEngineRouter.post(
 examEngineRouter.post(
   '/attempts/:attemptId/events',
   requireRole('student'),
-  validateBody(z.object({ eventType: z.string().min(2), eventData: z.record(z.unknown()).default({}) })),
+  validateBody(z.object({ eventType: z.string().min(2), eventData: z.record(z.string(), z.unknown()).default({}) })),
   async (req: AuthenticatedRequest, res, next) => {
     try {
       const supabase = getSupabaseAdmin();
