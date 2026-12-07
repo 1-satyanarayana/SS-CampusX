@@ -8,7 +8,6 @@ build/
 *.log
 coverage/
 *.tsbuildinfo
-.netlify/
 .DS_Store
 Thumbs.db
 deploy-*.zip

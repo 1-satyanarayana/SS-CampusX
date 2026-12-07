@@ -48,12 +48,12 @@ Run the backend test suite with `npm run test:backend`. No separate frontend tes
 
 ## Render deployment
 
-Deploy the backend and frontend as **separate Render services** from this repository. The root `render.yaml` defines both services and their correct root directories; select it when creating a Render Blueprint.
+Deploy the backend, background worker, Redis-compatible Key Value instance, and frontend from this repository. The root `render.yaml` defines all four resources; select it when creating a Render Blueprint. The worker and managed Key Value instance use paid Render plans (the frontend static site may use the free plan).
 
 ### Backend — Web Service
 
 - **Root Directory:** `backend`
-- **Build Command:** `npm install && npm run build`
+- **Build Command:** `npm ci && npm run build`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/health`
 - **Node version:** 20 or 22 (declared by `backend/package.json`)
@@ -73,10 +73,18 @@ Set these in the backend service's Environment:
 
 Do not set the Supabase service-role key, Razorpay secrets, or bootstrap token on the frontend. Run database migrations separately with `npm run migrate` from the repository root after setting `DATABASE_URL` to your Supabase PostgreSQL connection string.
 
+### Worker — Background Worker
+
+The worker uses the same backend root directory and build command, and starts with `npm run worker:start`. Set `NODE_ENV=production`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `REDIS_URL`. Set `SENTRY_DSN` if monitoring is enabled. Use the same Supabase and Redis values as the API service.
+
+### Redis — Key Value
+
+The Blueprint creates a private Render Key Value instance with persistence enabled and external connections disabled. After provisioning, copy its **internal connection URL** into `REDIS_URL` on both the backend and worker services. Keep the Key Value instance and services in the same Render region. This is a paid resource; do not expose it publicly.
+
 ### Frontend — Static Site
 
 - **Root Directory:** `frontend`
-- **Build Command:** `npm install && npm run build`
+- **Build Command:** `npm ci && npm run build`
 - **Publish Directory:** `dist`
 - **Node version:** 20 or 22 (declared by `frontend/package.json`)
 
